@@ -19,7 +19,14 @@ no external data. Integer price math throughout (price_scale 5, qty_scale 8,
 quote_scale 6 for CBBTC).
 """
 
-from vendor.makefun_bars import run
+import os
+import sys
+
+# The harness runs `python3 -P -s /bot/main.py`: -P leaves the script's
+# directory off sys.path, so the vendored shim must be put on it explicitly
+# (the pattern the kit's own sdk/makefun_bars.py documents).
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "vendor"))
+import makefun_bars
 
 SYMBOL = "CBBTC"
 TRANCHE = 105_000_000          # $105 in micro-USDC (quote_scale 6)
@@ -104,7 +111,7 @@ def main():
 
         return orders
 
-    run(on_batch)
+    makefun_bars.run(on_batch)
 
 
 if __name__ == "__main__":
